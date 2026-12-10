@@ -1,0 +1,56 @@
+<!DOCTYPE html> <!-- Indique au navigateur que c'est une page HTML5 -->
+<html lang="fr"> <!-- Début de la page, la langue est le français -->
+<head> <!-- Partie invisible : informations sur la page -->
+  <meta charset="UTF-8"> <!-- Permet d'afficher les accents et le symbole ° -->
+  <meta name="viewport" content="width=device-width, initial-scale=1"> <!-- Adapte la page à la largeur du téléphone (responsive) -->
+  <title>Convertisseur d'unités</title> <!-- Titre affiché dans l'onglet du navigateur -->
+  <link rel="stylesheet" href="style.css"> <!-- Relie le fichier de design style.css -->
+</head> <!-- Fin de la partie invisible -->
+<body> <!-- Début de la partie visible de la page -->
+
+  <header class="entete"> <!-- Bandeau du haut de la page -->
+    <h1>Convertisseur d'unités</h1> <!-- Titre principal -->
+    <h3>Longueur, masse, température, volume ...</h3> <!-- Sous-titre -->
+  </header> <!-- Fin du bandeau -->
+
+  <main class="carte"> <!-- Zone principale : une "carte" blanche au centre -->
+
+    <label for="valeur">Valeur à convertir</label> <!-- Texte qui décrit le champ, lié au champ "valeur" grâce à for -->
+    <input type="text" id="valeur" placeholder="Ex : 2" inputmode="decimal" autocomplete="off"> <!-- Champ où l'utilisateur tape son nombre. inputmode="decimal" affiche le clavier numérique sur téléphone -->
+
+    <div class="ligne-unites"> <!-- Boîte qui range les deux listes et le bouton d'inversion -->
+
+      <div> <!-- Boîte pour l'unité de départ -->
+        <label for="depart">Unité de départ</label> <!-- Texte décrivant la liste de départ -->
+        <select id="depart"></select> <!-- Liste déroulante de départ (remplie par JavaScript) -->
+      </div> <!-- Fin de la boîte de départ -->
+
+      <button type="button" id="btnInverser" class="inverser" title="Inverser les unités">⇄</button> <!-- Bouton qui échange l'unité de départ et l'unité cible -->
+
+      <div> <!-- Boîte pour l'unité cible -->
+        <label for="cible">Unité cible</label> <!-- Texte décrivant la liste cible -->
+        <select id="cible"></select> <!-- Liste déroulante cible (remplie par JavaScript) -->
+      </div> <!-- Fin de la boîte cible -->
+
+    </div> <!-- Fin de la ligne des unités -->
+
+    <button type="button" id="btnConvertir" class="principal">Convertir</button> <!-- Bouton principal qui lance la conversion -->
+
+    <div id="message" class="message" role="alert"></div> <!-- Zone des messages clairs (succès ou erreur) -->
+    <div id="resultat" class="resultat">Le résultat s'affichera ici.</div> <!-- Zone dédiée au résultat -->
+
+    <div class="titre-historique"> <!-- Boîte pour le titre de l'historique et son bouton -->
+      <h2>Historique</h2> <!-- Titre de la section historique -->
+      <button type="button" id="btnEffacer" class="secondaire">Effacer</button> <!-- Bouton pour vider l'historique -->
+    </div> <!-- Fin de la boîte du titre -->
+    <ul id="historique"></ul> <!-- Liste où JavaScript ajoute les anciennes conversions -->
+
+  </main> <!-- Fin de la carte principale -->
+
+  <footer class="pied">
+    <h2>Outils de conversion avec assurance</h2>
+  </footer> <!-- Bas de page avec le nom de l'étudiant -->
+
+  <script src="main.js"></script> <!-- Charge le fichier JavaScript (à la fin pour que la page soit déjà construite) -->
+</body> <!-- Fin de la partie visible -->
+</html> <!-- Fin de la page -->

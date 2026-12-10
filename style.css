@@ -1,0 +1,198 @@
+* { /* Le symbole * veut dire "tous les éléments" */
+  box-sizing: border-box; /* La largeur inclut les marges intérieures et la bordure (évite les débordements) */
+} /* Fin de la règle */
+
+:root { /* :root = la page entière, on y range nos couleurs */
+  --bleu-fonce: #0f2a43; /* Variable : bleu marine pour le titre et le bandeau */
+  --turquoise: #0e7c86; /* Variable : couleur principale des boutons */
+  --turquoise-fonce: #0a5d65; /* Variable : turquoise plus foncé pour le survol */
+  --fond: #f1f5f9; /* Variable : gris très clair pour le fond de la page */
+  --texte: #1e293b; /* Variable : gris foncé pour le texte */
+  --bordure: #cbd5e1; /* Variable : gris clair pour les bordures */
+  --erreur: #b91c1c; /* Variable : rouge pour les erreurs */
+  --succes: #15803d; /* Variable : vert pour les succès */
+} /* Fin des variables */
+
+body { /* Règles pour toute la page */
+  margin: 0; /* Supprime l'espace par défaut autour de la page */
+  font-family: "Segoe UI", Roboto, Arial, sans-serif; /* Police moderne, avec des polices de secours */
+  background: var(--fond); /* Utilise la couleur de fond définie plus haut */
+  color: var(--texte); /* Couleur du texte */
+  line-height: 1.5; /* Espace entre les lignes pour mieux lire */
+} /* Fin de la règle body */
+
+.entete { /* Le bandeau du haut */
+  background: linear-gradient(135deg, var(--bleu-fonce), var(--turquoise)); /* Dégradé du bleu foncé au turquoise */
+  color: #fff; /* Texte blanc */
+  text-align: center; /* Texte centré */
+  padding: 32px 16px 64px; /* Espace intérieur (haut, côtés, bas). Le bas est grand pour que la carte le chevauche */
+} /* Fin du bandeau */
+
+.entete h1 { /* Le titre dans le bandeau */
+  margin: 0 0 8px; /* Pas de marge en haut, 8px en bas */
+  font-size: 2rem; /* Taille du titre */
+} /* Fin de la règle */
+
+.entete p { /* Le sous-titre dans le bandeau */
+  margin: 0; /* Pas de marge */
+  opacity: 0.85; /* Légèrement transparent */
+} /* Fin de la règle */
+
+.carte { /* La carte blanche principale */
+  max-width: 560px; /* Largeur maximale sur grand écran */
+  margin: -40px auto 24px; /* Remonte sur le bandeau (-40px), centre horizontalement (auto) */
+  background: #fff; /* Fond blanc */
+  padding: 24px; /* Espace à l'intérieur */
+  border-radius: 14px; /* Coins arrondis */
+  box-shadow: 0 8px 24px rgba(15, 42, 67, 0.15); /* Ombre douce */
+} /* Fin de la règle */
+
+label { /* Tous les textes descriptifs */
+  display: block; /* Chaque label prend toute sa ligne */
+  margin: 14px 0 6px; /* Espace au-dessus et en dessous */
+  font-weight: 600; /* Texte en gras léger */
+  font-size: 0.9rem; /* Taille un peu plus petite */
+  color: var(--bleu-fonce); /* Couleur bleu marine */
+} /* Fin de la règle */
+
+input, select { /* Le champ de saisie et les listes */
+  width: 100%; /* Prend toute la largeur disponible */
+  padding: 12px; /* Espace intérieur confortable */
+  font-size: 1rem; /* Taille de texte normale (évite le zoom automatique sur iPhone) */
+  border: 1px solid var(--bordure); /* Fine bordure grise */
+  border-radius: 8px; /* Coins arrondis */
+  background: #fff; /* Fond blanc */
+  color: var(--texte); /* Couleur du texte */
+} /* Fin de la règle */
+
+input:focus, select:focus { /* Quand on clique dans un champ */
+  outline: none; /* Retire le contour par défaut */
+  border-color: var(--turquoise); /* Bordure turquoise */
+  box-shadow: 0 0 0 3px rgba(14, 124, 134, 0.2); /* Halo turquoise autour du champ */
+} /* Fin de la règle */
+
+.ligne-unites { /* La ligne avec départ, bouton ⇄ et cible */
+  display: grid; /* Organise en grille */
+  grid-template-columns: 1fr auto 1fr; /* 3 colonnes : départ, bouton, cible (le bouton prend sa taille naturelle) */
+  gap: 10px; /* Espace entre les colonnes */
+  align-items: end; /* Aligne tout en bas de la ligne */
+} /* Fin de la règle */
+
+.inverser { /* Le bouton ⇄ */
+  width: 44px; /* Largeur */
+  height: 44px; /* Hauteur */
+  border: 1px solid var(--bordure); /* Bordure grise */
+  border-radius: 50%; /* Forme ronde */
+  background: #fff; /* Fond blanc */
+  color: var(--turquoise); /* Flèche turquoise */
+  font-size: 1.3rem; /* Taille de la flèche */
+  cursor: pointer; /* Curseur en forme de main */
+} /* Fin de la règle */
+
+.inverser:hover { /* Quand la souris passe dessus */
+  background: var(--turquoise); /* Fond turquoise */
+  color: #fff; /* Flèche blanche */
+} /* Fin de la règle */
+
+button { /* Tous les boutons */
+  font-family: inherit; /* Utilise la même police que la page */
+} /* Fin de la règle */
+
+.principal { /* Le gros bouton Convertir */
+  width: 100%; /* Toute la largeur */
+  margin-top: 20px; /* Espace au-dessus */
+  padding: 14px; /* Espace intérieur */
+  border: none; /* Pas de bordure */
+  border-radius: 8px; /* Coins arrondis */
+  background: var(--turquoise); /* Fond turquoise */
+  color: #fff; /* Texte blanc */
+  font-size: 1.05rem; /* Taille du texte */
+  font-weight: 600; /* Texte en gras */
+  cursor: pointer; /* Curseur main */
+} /* Fin de la règle */
+
+.principal:hover { /* Quand la souris passe dessus */
+  background: var(--turquoise-fonce); /* Turquoise plus foncé */
+} /* Fin de la règle */
+
+.message { /* La zone de message */
+  min-height: 24px; /* Garde une hauteur pour éviter que la page saute */
+  margin-top: 14px; /* Espace au-dessus */
+  font-weight: 600; /* Texte en gras léger */
+} /* Fin de la règle */
+
+.message.erreur { /* Message quand il y a une erreur */
+  color: var(--erreur); /* Texte rouge */
+} /* Fin de la règle */
+
+.message.ok { /* Message quand tout va bien */
+  color: var(--succes); /* Texte vert */
+} /* Fin de la règle */
+
+.resultat { /* La zone du résultat */
+  margin-top: 8px; /* Espace au-dessus */
+  padding: 16px; /* Espace intérieur */
+  background: #f0f9fa; /* Fond turquoise très clair */
+  border-left: 5px solid var(--turquoise); /* Barre turquoise à gauche */
+  border-radius: 6px; /* Coins arrondis */
+  font-size: 1.2rem; /* Texte plus grand */
+  font-weight: 600; /* Texte en gras léger */
+  color: var(--bleu-fonce); /* Bleu marine */
+  word-break: break-word; /* Coupe les très longs nombres pour ne pas déborder */
+} /* Fin de la règle */
+
+.titre-historique { /* Ligne du titre Historique + bouton Effacer */
+  display: flex; /* Place les éléments côte à côte */
+  justify-content: space-between; /* Un à gauche, un à droite */
+  align-items: center; /* Centrés verticalement */
+  margin-top: 28px; /* Espace au-dessus */
+  border-top: 1px solid var(--bordure); /* Ligne de séparation */
+  padding-top: 16px; /* Espace sous la ligne */
+} /* Fin de la règle */
+
+h2 { /* Le titre Historique */
+  margin: 0; /* Pas de marge */
+  font-size: 1.1rem; /* Taille du titre */
+  color: var(--bleu-fonce); /* Bleu marine */
+} /* Fin de la règle */
+
+.secondaire { /* Le bouton Effacer */
+  padding: 6px 14px; /* Espace intérieur */
+  border: 1px solid var(--bordure); /* Bordure grise */
+  border-radius: 6px; /* Coins arrondis */
+  background: #fff; /* Fond blanc */
+  color: var(--texte); /* Texte gris foncé */
+  cursor: pointer; /* Curseur main */
+} /* Fin de la règle */
+
+.secondaire:hover { /* Quand la souris passe dessus */
+  background: var(--fond); /* Fond gris clair */
+} /* Fin de la règle */
+
+ul { /* La liste de l'historique */
+  list-style: none; /* Supprime les puces */
+  padding: 0; /* Supprime le décalage par défaut */
+  margin: 12px 0 0; /* Espace au-dessus seulement */
+} /* Fin de la règle */
+
+li { /* Chaque ligne de l'historique */
+  padding: 8px 12px; /* Espace intérieur */
+  margin-bottom: 6px; /* Espace entre les lignes */
+  background: var(--fond); /* Fond gris clair */
+  border-radius: 6px; /* Coins arrondis */
+  font-size: 0.95rem; /* Texte un peu plus petit */
+} /* Fin de la règle */
+
+.pied { /* Le bas de page */
+  text-align: center; /* Texte centré */
+  padding: 16px; /* Espace intérieur */
+  font-size: 0.85rem; /* Petit texte */
+  color: #64748b; /* Gris moyen */
+} /* Fin de la règle */
+
+@media (max-width: 600px) { /* Ces règles ne s'appliquent que si l'écran fait 600px de large ou moins (téléphone) */
+  .entete h1 { font-size: 1.5rem; } /* Titre plus petit sur téléphone */
+  .carte { margin: -40px 12px 24px; padding: 18px; } /* Carte plus proche des bords de l'écran */
+  .ligne-unites { grid-template-columns: 1fr; } /* Une seule colonne : départ, bouton, cible l'un sous l'autre */
+  .inverser { justify-self: center; transform: rotate(90deg); } /* Bouton centré et tourné pour montrer "haut-bas" */
+} /* Fin de la règle responsive */
